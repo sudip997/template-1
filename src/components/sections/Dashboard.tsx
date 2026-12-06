@@ -86,7 +86,7 @@ export const Dashboard = () => {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -top-6 right-4 z-20 hidden rounded-xl border border-gray-200 bg-background/95 px-4 py-3 shadow-xl backdrop-blur-md dark:border-gray-800 sm:block md:-right-6"
+        className="absolute top-3 right-4 z-20 hidden rounded-xl border border-gray-200 bg-background/95 px-4 py-3 shadow-xl backdrop-blur-md dark:border-gray-800 sm:block md:-right-9"
       >
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-full bg-green-500/10">
@@ -141,7 +141,9 @@ export const Dashboard = () => {
                   }`}
                 >
                   <item.icon className="h-4 w-4 shrink-0" />
-                  <span className="hidden sm:inline truncate">{item.label}</span>
+                  <span className="hidden sm:inline truncate">
+                    {item.label}
+                  </span>
                 </div>
               ))}
             </div>
