@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /**
  * Add to globals.css if not already defined:
@@ -85,22 +86,25 @@ export function Cta({
         </p>
 
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button
-            asChild
-            size="lg"
-            className="h-12 rounded-full bg-white px-7 text-base font-medium text-neutral-950 shadow-lg shadow-black/20 transition-transform hover:bg-white/90 active:scale-[0.98]"
+          <Link
+            href={primaryHref}
+            className={cn(
+              buttonVariants({ size: "lg" }),
+              "h-12 rounded-full bg-white px-7 text-base font-medium text-neutral-950 shadow-lg shadow-black/20 transition-transform hover:bg-white/90 active:scale-[0.98]",
+            )}
           >
-            <Link href={primaryHref}>{primaryLabel}</Link>
-          </Button>
+            {primaryLabel}
+          </Link>
 
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="h-12 rounded-full border-white/20 bg-white/5 px-7 text-base font-medium text-white backdrop-blur transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white"
+          <Link
+            href={secondaryHref}
+            className={cn(
+              buttonVariants({ size: "lg", variant: "outline" }),
+              "h-12 rounded-full border-white/20 bg-white/5 px-7 text-base font-medium text-white backdrop-blur transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white",
+            )}
           >
-            <Link href={secondaryHref}>{secondaryLabel}</Link>
-          </Button>
+            {secondaryLabel}
+          </Link>
         </div>
 
         <p className="mt-6 text-sm text-neutral-400">{note}</p>

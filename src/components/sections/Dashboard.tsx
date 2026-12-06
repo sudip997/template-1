@@ -64,7 +64,7 @@ export const Dashboard = () => {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -left-2 top-16 z-20 hidden rounded-xl border border-gray-200 bg-background/90 p-3 text-left shadow-xl backdrop-blur-md dark:border-gray-800 sm:block md:-left-10"
+        className="absolute bottom-20 -left-2 z-20 hidden rounded-xl border border-gray-200 bg-background/95 p-3 text-left shadow-xl backdrop-blur-md dark:border-gray-800 sm:block md:-left-8"
       >
         <div className="flex items-center gap-2">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-500/10">
@@ -86,7 +86,7 @@ export const Dashboard = () => {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -right-10 top-32 z-20 hidden rounded-xl border border-gray-200 bg-background/90 px-4 py-3 shadow-xl backdrop-blur-md dark:border-gray-800 sm:block md:-right-8"
+        className="absolute -top-6 right-4 z-20 hidden rounded-xl border border-gray-200 bg-background/95 px-4 py-3 shadow-xl backdrop-blur-md dark:border-gray-800 sm:block md:-right-6"
       >
         <div className="flex items-center gap-2">
           <div className="flex h-7 w-7 items-center justify-center rounded-full bg-green-500/10">
@@ -114,18 +114,15 @@ export const Dashboard = () => {
           </div>
 
           <div className="mx-auto hidden h-6 w-72 items-center justify-center rounded-md bg-gray-100 text-[11px] text-muted-foreground dark:bg-gray-900 sm:flex">
-            app.acme.com/dashboard
+            app.startup.com/dashboard
           </div>
         </div>
 
         {/* Dashboard */}
-        <div className="grid min-h-80 grid-cols-[150px_1fr] sm:grid-cols-[180px_1fr]">
+        <div className="grid min-h-80 grid-cols-[52px_1fr] sm:grid-cols-[180px_1fr]">
           {/* Sidebar */}
-          <div className="border-r border-gray-200/80 p-4 dark:border-gray-800">
-            <div className="mb-8 flex items-center gap-2">
-              {/* <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primeblue">
-                <IconSparkles2 className="h-3.5 w-3.5 text-white" />
-              </div> */}
+          <div className="border-r border-gray-200/80 p-2.5 sm:p-4 dark:border-gray-800">
+            <div className="mb-6 sm:mb-8 flex items-center justify-center sm:justify-start gap-2">
               <Logo width={28} height={28} />
 
               <span className="hidden text-sm font-semibold sm:block text-primary/75">
@@ -137,27 +134,27 @@ export const Dashboard = () => {
               {navItems.map((item, index) => (
                 <div
                   key={item.label}
-                  className={`flex h-8 items-center gap-2 rounded-md px-2 text-xs font-medium ${
+                  className={`flex h-8 items-center justify-center sm:justify-start gap-2 rounded-md px-0 sm:px-2 text-xs font-medium ${
                     index === 0
                       ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
                       : "text-muted-foreground"
                   }`}
                 >
                   <item.icon className="h-4 w-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
+                  <span className="hidden sm:inline truncate">{item.label}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Main dashboard */}
-          <div className="p-5 sm:p-7">
-            <div className="flex items-center justify-between">
-              <div>
+          <div className="min-w-0 p-4 sm:p-7">
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
                 <h3 className="text-base font-semibold text-primary/75">
                   Overview
                 </h3>
-                <p className="mt-0.5 text-xs text-muted-foreground">
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">
                   Welcome back, here&apos;s what&apos;s happening
                 </p>
               </div>
@@ -169,11 +166,13 @@ export const Dashboard = () => {
             </div>
 
             {/* Stats */}
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {stats.map((stat) => (
+            <div className="mt-5 sm:mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
+              {stats.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className="rounded-xl border border-gray-200/70 p-4 dark:border-gray-800"
+                  className={`rounded-xl border border-gray-200/70 p-3 sm:p-4 dark:border-gray-800 ${
+                    idx === 2 ? "col-span-2 sm:col-span-1" : ""
+                  }`}
                 >
                   <p className="text-[11px] text-muted-foreground">
                     {stat.label}
@@ -223,10 +222,12 @@ export const Dashboard = () => {
               </div>
 
               <div className="mt-2 flex gap-2">
-                {chartData.map((item) => (
+                {chartData.map((item, index) => (
                   <span
                     key={item.month}
-                    className="flex-1 text-center text-[9px] text-muted-foreground"
+                    className={`flex-1 text-center text-[9px] text-muted-foreground ${
+                      index % 2 === 1 ? "hidden sm:block" : ""
+                    }`}
                   >
                     {item.month}
                   </span>

@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 // import { Check } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Heading } from "../Heading";
 import { Description } from "../Description";
@@ -71,7 +72,8 @@ export default function PricingSection() {
 
   return (
     <section
-      className="relative w-full py-14 sm:py-20 px-6 bg-white dark:bg-neutral-950 overflow-hidden"
+      id="pricing"
+      className="relative w-full scroll-mt-20 overflow-hidden bg-white px-6 py-14 dark:bg-neutral-950 sm:py-20"
       style={{ ["--primeblue" as string]: "oklch(0.55 0.24 264)" }}
     >
       {/* ambient glow, single deliberate accent */}
@@ -184,9 +186,11 @@ export default function PricingSection() {
                 {cycle === "yearly" ? "billed annually" : "\u00A0"}
               </p>
 
-              <Button
-                size="lg"
+              <Link
+                href="#contact"
+                prefetch={false}
                 className={cn(
+                  buttonVariants({ size: "lg" }),
                   "mt-7 w-full cursor-pointer rounded-lg transition duration-300 active:scale-[0.98]",
                   tier.highlighted
                     ? "text-white bg-primeblue shadow-lg shadow-blue-500/25 hover:bg-primeblue/90 hover:shadow-blue-500/35 border-none"
@@ -194,7 +198,7 @@ export default function PricingSection() {
                 )}
               >
                 {tier.cta}
-              </Button>
+              </Link>
 
               <ul className="mt-8 space-y-3.5">
                 {tier.features.map((feature) => (

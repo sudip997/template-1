@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "motion/react"; // use "framer-motion" if that's what you have installed
-// import { Github, Linkedin, Twitter } from "lucide-react";
+import {
+  IconBrandGithub,
+  IconBrandLinkedin,
+  IconBrandX,
+} from "@tabler/icons-react";
 import { Container } from "../Container";
 import { Logo } from "../Logo";
 
@@ -14,42 +18,42 @@ const linkGroups = [
     links: [
       { label: "Features", href: "#features" },
       { label: "Pricing", href: "#pricing" },
-      { label: "Integrations", href: "#" },
-      { label: "Changelog", href: "#" },
+      { label: "Integrations", href: "#features" },
+      { label: "Insights", href: "#features" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#" },
-      { label: "Blog", href: "#blog" },
-      { label: "Careers", href: "#" },
+      { label: "About", href: "#testimonials" },
+      { label: "Customers", href: "#testimonials" },
+      { label: "Get started", href: "#contact" },
       { label: "Contact", href: "#contact" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "Documentation", href: "#" },
+      { label: "Overview", href: "/" },
       { label: "Help center", href: "#faq" },
-      { label: "Community", href: "#" },
-      { label: "Status", href: "#" },
+      { label: "Plans", href: "#pricing" },
+      { label: "Status", href: "#status" },
     ],
   },
   {
     title: "Legal",
     links: [
-      { label: "Privacy", href: "#" },
-      { label: "Terms", href: "#" },
-      { label: "Cookies", href: "#" },
+      { label: "FAQ", href: "#faq" },
+      { label: "Terms", href: "#contact" },
+      { label: "Support", href: "#contact" },
     ],
   },
 ];
 
 const socials = [
-  { label: "Twitter", href: "#", icon: "" },
-  { label: "GitHub", href: "#", icon: "" },
-  { label: "LinkedIn", href: "#", icon: "" },
+  { label: "X", href: "https://x.com", icon: IconBrandX },
+  { label: "GitHub", href: "https://github.com", icon: IconBrandGithub },
+  { label: "LinkedIn", href: "https://linkedin.com", icon: IconBrandLinkedin },
 ];
 
 export const Footer = () => {
@@ -80,14 +84,16 @@ export const Footer = () => {
 
             <div className="mt-6 flex items-center gap-2">
               {socials.map(({ label, href, icon: Icon }) => (
-                <Link
+                <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-border/60 text-foreground/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-primeblue/40 hover:bg-primeblue/10 hover:text-primeblue"
                 >
-                  {/* <Icon className="h-4 w-4" /> */}
-                </Link>
+                  <Icon className="h-4 w-4" />
+                </a>
               ))}
             </div>
           </div>
@@ -102,6 +108,7 @@ export const Footer = () => {
                     <li key={link.label}>
                       <Link
                         href={link.href}
+                        prefetch={false}
                         className="group inline-flex items-center text-sm text-foreground/60 transition-colors hover:text-foreground"
                       >
                         <span className="relative">
@@ -122,7 +129,7 @@ export const Footer = () => {
           <p>
             © {new Date().getFullYear()} {BRAND}. All rights reserved.
           </p>
-          <div className="flex items-center gap-2">
+          <div id="status" className="flex items-center gap-2 scroll-mt-20">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />

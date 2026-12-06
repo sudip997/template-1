@@ -16,6 +16,7 @@
  *   <AIActionRadial />
  */
 
+import { useState } from "react";
 import { useReducedMotion, motion, type Variants } from "motion/react";
 // import { Sparkle } from "lucide-react";
 import { IconSparkle } from "@tabler/icons-react";
@@ -68,24 +69,34 @@ const pillVariants: Variants = {
   },
 };
 
-function Pill({ s }: { s: Suggestion }) {
+function Pill({
+  s,
+  active,
+  onSelect,
+}: {
+  s: Suggestion;
+  active: boolean;
+  onSelect: () => void;
+}) {
   return (
     <motion.button
       type="button"
+      aria-pressed={active}
+      onClick={onSelect}
       variants={pillVariants}
       style={{ rotate: s.rotate, y: s.y }}
       whileHover={{ scale: 1.05, rotate: 0, y: 0 }}
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={cn(
-        "whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium shadow-sm",
+        "cursor-pointer whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium shadow-sm",
         "transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-        s.highlighted
+        active
           ? "border-blue-200 bg-blue-50 text-blue-600 focus-visible:ring-blue-400 dark:border-blue-400/30 dark:bg-blue-500/15 dark:text-blue-300"
           : "border-border bg-card text-foreground/75 hover:text-foreground focus-visible:ring-ring",
       )}
     >
-      {s.highlighted && (
+      {active && (
         <motion.span
           aria-hidden
           className="absolute inset-0 -z-10 rounded-full bg-blue-400/25 blur-md"
@@ -100,6 +111,7 @@ function Pill({ s }: { s: Suggestion }) {
 
 export function AIActions() {
   const reduceMotion = useReducedMotion();
+  const [activeId, setActiveId] = useState<string>("onboarding");
 
   return (
     <div className="relative mx-auto flex w-full flex-col items-center gap-10 px-6 mb-15 sm:px-10">
@@ -185,14 +197,22 @@ export function AIActions() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           {TOP_ROW.map((s) => (
             <div key={s.id} className="relative">
-              <Pill s={s} />
+              <Pill
+                s={s}
+                active={activeId === s.id}
+                onSelect={() => setActiveId(s.id)}
+              />
             </div>
           ))}
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
           {BOTTOM_ROW.map((s) => (
             <div key={s.id} className="relative">
-              <Pill s={s} />
+              <Pill
+                s={s}
+                active={activeId === s.id}
+                onSelect={() => setActiveId(s.id)}
+              />
             </div>
           ))}
         </div>

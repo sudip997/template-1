@@ -186,7 +186,7 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           aria-hidden
           className="pointer-events-none relative select-none font-serif text-5xl italic leading-none text-primary/20"
         >
-          "
+          &ldquo;
         </span>
 
         <blockquote className="relative -mt-3 text-[15px] leading-relaxed text-foreground/90">
@@ -270,7 +270,7 @@ function MarqueeRow({
 
   return (
     <div
-      className="relative overflow-hidden mx-20"
+      className="relative mx-0 overflow-hidden sm:mx-8 lg:mx-20"
       style={{
         maskImage:
           "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
@@ -299,7 +299,10 @@ function MarqueeRow({
 
 export default function TestimonialsSection() {
   return (
-    <section className="w-full bg-background py-14 sm:py-20">
+    <section
+      id="testimonials"
+      className="w-full scroll-mt-20 overflow-hidden bg-background py-14 sm:py-20"
+    >
       <div className="mb-14 text-center">
         <Heading>Founders building with this kit</Heading>
         <Description>

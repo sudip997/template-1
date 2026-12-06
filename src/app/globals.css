@@ -169,6 +169,9 @@
   .badge-border {
     animation: none;
   }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @layer base {

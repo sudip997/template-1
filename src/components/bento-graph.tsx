@@ -1,6 +1,5 @@
 "use client";
 
-import { once } from "events";
 import { motion } from "motion/react";
 
 const LINE =
@@ -92,7 +91,8 @@ export function BentoGraph({ className = "" }: { className?: string }) {
           d={AREA}
           fill="url(#bg-area)"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 1.2, delay: 0.4 }}
         />
 
@@ -106,6 +106,7 @@ export function BentoGraph({ className = "" }: { className?: string }) {
           filter="url(#bg-glow)"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
           transition={draw}
         />
         <motion.path
@@ -116,6 +117,7 @@ export function BentoGraph({ className = "" }: { className?: string }) {
           strokeLinecap="round"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
           transition={draw}
         />
 
@@ -124,6 +126,7 @@ export function BentoGraph({ className = "" }: { className?: string }) {
           transform="translate(290,206)"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.9 }}
         >
           <rect x={-1} y={0} width={2} height={94} fill="url(#bg-cross)" />
@@ -132,7 +135,8 @@ export function BentoGraph({ className = "" }: { className?: string }) {
             fill="none"
             stroke="#60a5fa"
             strokeWidth={2}
-            animate={{ r: [8, 26], opacity: [0.7, 0] }}
+            initial={{ scale: 1, opacity: 0.7 }}
+            animate={{ scale: [1, 3.25], opacity: [0.7, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
           />
           <circle r={14} fill="#3b82f6" fillOpacity={0.22} />

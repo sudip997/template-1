@@ -10,7 +10,7 @@ export const BentoCard = ({
   return (
     <div
       className={cn(
-        "border border-gray-200/80 dark:border-gray-800 rounded-xl",
+        "overflow-hidden rounded-xl border border-gray-200/80 dark:border-gray-800",
         className,
       )}
     >

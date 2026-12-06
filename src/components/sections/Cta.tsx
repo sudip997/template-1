@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/Container";
 // import { ArrowRight, Check, Rocket } from "lucide-react";
@@ -13,8 +14,18 @@ const perks = [
 ];
 
 export const Cta = () => {
+  const [showSignup, setShowSignup] = useState(false);
+  const [email, setEmail] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubmitted(true);
+  };
+
   return (
-    <section className="relative overflow-hidden py-14 sm:py-20">
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-14 sm:py-20">
       <Container className="relative">
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
@@ -132,42 +143,58 @@ export const Cta = () => {
               with a single platform. Set up in minutes, scale when you need to.
             </p>
 
-            {/* Buttons */}
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button
-                size="xl"
-                className="group w-full rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35 sm:w-auto"
-              >
-                Start free trial
-                <IconArrowRight
-                  stroke={2.5}
-                  className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                />
-              </Button>
-
-              {/* <Button
-                size="xl"
-                variant="outline"
-                className="
-                  w-full
-                  rounded-lg
-                  border
-                  border-gray-300
-                  bg-background/80
-                  px-6
-                  text-base
-                  backdrop-blur-sm
-                  hover:bg-background/60
-                  hover:text-gray-600/90
-                  sm:w-auto
-                  dark:border-gray-700
-                  dark:bg-background/80
-                  dark:hover:bg-background/60
-                  dark:hover:text-gray-300/90
-                "
-              >
-                Talk to sales
-              </Button> */}
+            {/* Buttons / Trial Signup */}
+            <div className="mt-8 flex flex-col items-center justify-center gap-3">
+              {submitted ? (
+                <div
+                  role="status"
+                  className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-300"
+                >
+                  <IconCheck className="h-4 w-4 shrink-0" />
+                  <span>
+                    Check <span className="font-semibold">{email}</span> — your
+                    14-day free trial invite is on the way.
+                  </span>
+                </div>
+              ) : showSignup ? (
+                <form
+                  onSubmit={handleSubmit}
+                  className="flex w-full max-w-md flex-col gap-2 sm:flex-row"
+                >
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@company.com"
+                    aria-label="Work email"
+                    className="h-11 flex-1 rounded-lg border border-border bg-background/90 px-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primeblue focus-visible:ring-2 focus-visible:ring-primeblue/30"
+                  />
+                  <Button
+                    type="submit"
+                    size="xl"
+                    className="group rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35"
+                  >
+                    Continue
+                    <IconArrowRight
+                      stroke={2.5}
+                      className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    />
+                  </Button>
+                </form>
+              ) : (
+                <Button
+                  size="xl"
+                  onClick={() => setShowSignup(true)}
+                  className="group w-full rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35 sm:w-auto"
+                >
+                  Start free trial
+                  <IconArrowRight
+                    stroke={2.5}
+                    className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                  />
+                </Button>
+              )}
             </div>
 
             {/* Perks */}

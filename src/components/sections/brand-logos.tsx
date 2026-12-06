@@ -35,7 +35,7 @@ export function BrandLogos() {
         <motion.p
           initial={{ opacity: 0, y: 8 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
+          viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5 }}
           className="text-base text-neutral-500 dark:text-neutral-400 text-center mb-14"
         >
@@ -49,19 +49,19 @@ export function BrandLogos() {
               key={logo.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
+              viewport={{ once: true, amount: 0.1 }}
               transition={{
                 duration: 0.5,
                 delay: 0.1 + index * 0.1,
               }}
-              className="flex h-10 items-center"
+              className="flex h-14 items-center"
             >
               <Image
                 src={logo.src}
                 alt={logo.name}
                 width={120}
-                height={32}
-                className="h-20 w-auto opacity-60 transition-opacity hover:opacity-80 dark:invert"
+                height={48}
+                className="h-14 w-auto opacity-75 transition-opacity hover:opacity-100 dark:invert"
               />
             </motion.div>
           ))}

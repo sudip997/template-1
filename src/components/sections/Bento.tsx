@@ -1,13 +1,11 @@
 "use client";
 
 import { Container } from "../Container";
-import OrbitingCircle from "../orbiting-circle";
 import { BentoCard } from "./bento-card";
-import { motion } from "motion/react";
 import OrbitingCircles from "../orbiting-circles";
-// import { Zap, Send, Mail, Atom, Aperture, Webhook, Phone } from "lucide-react";
 import {
   IconBrandDocker,
+  IconBrandGithub,
   IconBrandNextjs,
   IconBrandNotion,
   IconBrandPrisma,
@@ -26,7 +24,7 @@ import { Logo } from "../Logo";
 export const Bento = () => {
   const innerIcons = [IconDatabase, IconBrandReact, IconMail, IconBrandPrisma];
   const outerIcons = [
-    IconMail,
+    IconBrandGithub,
     IconBrandNotion,
     IconBrandNextjs,
     IconBrandWhatsapp,
@@ -34,7 +32,7 @@ export const Bento = () => {
   ];
 
   return (
-    <section className="py-14 sm:py-20">
+    <section id="features" className="scroll-mt-20 py-14 sm:py-20">
       <Container>
         <div className="text-center mb-14">
           <Heading>Engineering Made Easy</Heading>
@@ -43,9 +41,9 @@ export const Bento = () => {
             seamless integration.
           </Description>
         </div>
-        <div className="grid grid-cols-2 gap-5 my-10">
+        <div className="my-10 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <BentoCard className="px-12 py-9">
+            <BentoCard className="px-6 py-8 sm:px-10 lg:px-12 lg:py-9">
               <BentoGraph />
 
               <h3 className="font-semibold text-lg">Unified Metrics</h3>
@@ -55,7 +53,7 @@ export const Bento = () => {
               </p>
             </BentoCard>
 
-            <BentoCard className="px-12 pb-9">
+            <BentoCard className="px-6 pb-8 sm:px-10 lg:px-12 lg:pb-9">
               <div
                 className="pb-6"
                 style={{
@@ -75,7 +73,7 @@ export const Bento = () => {
             </BentoCard>
           </div>
           <div className="flex flex-col gap-5">
-            <BentoCard className="px-12 py-9">
+            <BentoCard className="px-6 py-8 sm:px-10 lg:px-12 lg:py-9">
               <CommandWindow />
               <h3 className="font-semibold text-lg">Agent Workspace</h3>
               <p className="text-gray-500 dark:text-gray-400 mt-2 text-sm">
@@ -83,7 +81,7 @@ export const Bento = () => {
                 for seamless interaction and productivity.
               </p>
             </BentoCard>
-            <BentoCard className="px-12 pb-9 overflow-hidden">
+            <BentoCard className="overflow-hidden px-6 pb-8 sm:px-10 lg:px-12 lg:pb-9">
               <div
                 style={{
                   maskImage:

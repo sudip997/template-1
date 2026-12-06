@@ -53,7 +53,7 @@ export function FAQ() {
     <section
       id="faq"
       aria-labelledby={`${groupId}-title`}
-      className="relative mx-auto w-full max-w-3xl px-6 py-14 sm:py-20"
+      className="relative mx-auto w-full max-w-3xl scroll-mt-20 px-6 py-14 sm:py-20"
     >
       {/* Heading */}
       <div className="text-center mb-14">

@@ -10,15 +10,20 @@ import {
   IconSun,
   IconX,
 } from "@tabler/icons-react";
-import { Button } from "../ui/button";
+import { Button, buttonVariants } from "../ui/button";
 import { Container } from "../Container";
 import { useState } from "react";
 import { Logo } from "../Logo";
+import { cn } from "@/lib/utils";
 
 const navItems = [
   {
     title: "Features",
     href: "#features",
+  },
+  {
+    title: "Testimonials",
+    href: "#testimonials",
   },
   {
     title: "Pricing",
@@ -31,10 +36,6 @@ const navItems = [
   {
     title: "Contact",
     href: "#contact",
-  },
-  {
-    title: "Blog",
-    href: "#blog",
   },
 ];
 
@@ -85,6 +86,7 @@ export const Navbar = () => {
               <Link
                 key={item.title}
                 href={item.href}
+                prefetch={false}
                 className="
                   rounded-lg
                   px-3 py-2
@@ -148,27 +150,13 @@ export const Navbar = () => {
             </Button>
 
             {/* CTA */}
-            <Button
-              size="lg"
-              className="
-                group
-                hidden
-                rounded-lg
-                bg-primeblue
-                px-4
-                text-sm
-                font-medium
-                text-white
-                shadow-sm
-                shadow-blue-500/20
-                transition-all
-                hover:bg-primeblue/90
-                hover:shadow-lg
-                hover:shadow-blue-500/25
-                border-none
-                sm:flex
-				cursor-pointer
-              "
+            <Link
+              href="#pricing"
+              prefetch={false}
+              className={cn(
+                buttonVariants({ size: "lg" }),
+                "group hidden cursor-pointer rounded-lg border-none bg-primeblue px-4 text-sm font-medium text-white shadow-sm shadow-blue-500/20 transition-all hover:bg-primeblue/90 hover:shadow-lg hover:shadow-blue-500/25 sm:flex",
+              )}
             >
               Get started
               <IconArrowRight
@@ -180,7 +168,7 @@ export const Navbar = () => {
                   group-hover:translate-x-0.5
                 "
               />
-            </Button>
+            </Link>
 
             {/* Mobile Actions */}
             {/* Menu Button */}
@@ -208,6 +196,7 @@ export const Navbar = () => {
                 <Link
                   key={item.title}
                   href={item.href}
+                  prefetch={false}
                   onClick={() => setIsMenuOpen(false)}
                   className="rounded-lg px-3 py-3 text-sm font-medium text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
                 >
@@ -216,14 +205,18 @@ export const Navbar = () => {
               ))}
 
               {/* Mobile CTA */}
-              <Button
-                size="lg"
-                className="mt-2 w-full mx-auto rounded-lg bg-primeblue text-white mb-3"
+              <Link
+                href="#pricing"
+                prefetch={false}
                 onClick={() => setIsMenuOpen(false)}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "mx-auto mb-3 mt-2 w-full rounded-lg bg-primeblue text-white hover:bg-primeblue/90",
+                )}
               >
                 Get started
                 <IconArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+              </Link>
             </div>
           </div>
         )}

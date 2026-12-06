@@ -1,12 +1,18 @@
-import React from "react";
+import React, { useId } from "react";
 
 export const Logo = ({
   width = 32,
   height = 32,
+  label = "Startup",
 }: {
   width?: number;
   height?: number;
+  label?: string;
 }) => {
+  const uid = useId();
+  const gradientId = `logo-g-${uid}`;
+  const sheenId = `logo-s-${uid}`;
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -14,44 +20,43 @@ export const Logo = ({
       width={width}
       height={height}
       role="img"
-      aria-label="Lumen"
-      //   xmlns:c2pa="http://c2pa.org/manifest"
+      aria-label={label}
     >
       <defs>
         <linearGradient
-          id="g"
+          id={gradientId}
           x1="8"
           y1="0"
           x2="56"
           y2="64"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stop-color="#6F8BFF" />
-          <stop offset="1" stop-color="#2A3BE0" />
+          <stop offset="0" stopColor="#6F8BFF" />
+          <stop offset="1" stopColor="#2A3BE0" />
         </linearGradient>
         <linearGradient
-          id="s"
+          id={sheenId}
           x1="0"
           y1="0"
           x2="0"
           y2="64"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stop-color="#fff" stop-opacity=".28" />
-          <stop offset=".5" stop-color="#fff" stop-opacity="0" />
+          <stop offset="0" stopColor="#fff" stopOpacity=".28" />
+          <stop offset=".5" stopColor="#fff" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect width="64" height="64" rx="18" fill="url(#g)" />
-      <rect width="64" height="64" rx="18" fill="url(#s)" />
+      <rect width="64" height="64" rx="18" fill={`url(#${gradientId})`} />
+      <rect width="64" height="64" rx="18" fill={`url(#${sheenId})`} />
       <circle
         cx="32"
         cy="33"
         r="14"
         fill="none"
         stroke="#fff"
-        stroke-width="5.5"
-        stroke-linecap="round"
-        stroke-dasharray="66 22"
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        strokeDasharray="66 22"
       />
       <circle cx="43" cy="22" r="3.6" fill="#fff" />
     </svg>

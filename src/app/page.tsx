@@ -1,7 +1,7 @@
 import { Bento } from "@/components/sections/Bento";
 import { Cta } from "@/components/sections/Cta";
 import { FAQ } from "@/components/sections/Faq";
-import { Hero } from "@/components/sections/Hero2";
+import { Hero } from "@/components/sections/Hero";
 import Pricing from "@/components/sections/Pricing";
 import Testimonials from "@/components/sections/Testimonials";
 import { BrandLogos } from "@/components/sections/brand-logos";
