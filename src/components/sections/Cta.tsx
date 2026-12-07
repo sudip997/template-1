@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/Container";
 // import { ArrowRight, Check, Rocket } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { IconArrowRight, IconCheck } from "@tabler/icons-react";
 
 const perks = [
@@ -12,6 +12,24 @@ const perks = [
   "No credit card required",
   "Cancel anytime",
 ];
+
+// Shared by the three signup states (button, email form, success message):
+// a short fade and lift in, a quicker fade and lift out.
+const swapVariants: Variants = {
+  hidden: { opacity: 0, y: 8, scale: 0.98 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.25, ease: [0.32, 0.72, 0, 1] },
+  },
+  leaving: {
+    opacity: 0,
+    y: -8,
+    scale: 0.98,
+    transition: { duration: 0.15, ease: [0.32, 0.72, 0, 1] },
+  },
+};
 
 export const Cta = () => {
   const [showSignup, setShowSignup] = useState(false);
@@ -25,7 +43,10 @@ export const Cta = () => {
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-14 sm:py-20">
+    <section
+      id="contact"
+      className="relative scroll-mt-20 overflow-hidden py-14 sm:py-20"
+    >
       <Container className="relative">
         <motion.div
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
@@ -144,61 +165,100 @@ export const Cta = () => {
             </p>
 
             {/* Buttons / Trial Signup */}
-            <div className="mt-8 flex flex-col items-center justify-center gap-3">
-              {submitted ? (
-                <div
-                  role="status"
-                  className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-300"
-                >
-                  <IconCheck className="h-4 w-4 shrink-0" />
-                  <span>
-                    Check <span className="font-semibold">{email}</span> — your
-                    14-day free trial invite is on the way.
-                  </span>
-                </div>
-              ) : showSignup ? (
-                <form
-                  onSubmit={handleSubmit}
-                  className="flex w-full max-w-md flex-col gap-2 sm:flex-row"
-                >
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    aria-label="Work email"
-                    className="h-11 flex-1 rounded-lg border border-border bg-background/90 px-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primeblue focus-visible:ring-2 focus-visible:ring-primeblue/30"
-                  />
-                  <Button
-                    type="submit"
-                    size="xl"
-                    className="group rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35"
+            {/* popLayout takes the leaving state out of the layout straight away,
+                so the old and new state crossfade in the same spot and the perks
+                below glide to their new position instead of jumping. */}
+            <div className="relative mt-8 flex flex-col items-center justify-center gap-3">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {submitted ? (
+                  <motion.div
+                    key="success"
+                    role="status"
+                    variants={swapVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="leaving"
+                    className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-700 dark:text-emerald-300"
                   >
-                    Continue
-                    <IconArrowRight
-                      stroke={2.5}
-                      className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 500,
+                        damping: 14,
+                        delay: 0.15,
+                      }}
+                      className="inline-flex shrink-0"
+                    >
+                      <IconCheck className="h-4 w-4" />
+                    </motion.span>
+                    <span>
+                      Check <span className="font-semibold">{email}</span> —
+                      your 14-day free trial invite is on the way.
+                    </span>
+                  </motion.div>
+                ) : showSignup ? (
+                  <motion.form
+                    key="form"
+                    variants={swapVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="leaving"
+                    onSubmit={handleSubmit}
+                    className="flex w-full max-w-md flex-col gap-2 sm:flex-row"
+                  >
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      aria-label="Work email"
+                      className="h-11 flex-1 rounded-lg border border-border bg-background/90 px-3.5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-primeblue focus-visible:ring-2 focus-visible:ring-primeblue/30"
                     />
-                  </Button>
-                </form>
-              ) : (
-                <Button
-                  size="xl"
-                  onClick={() => setShowSignup(true)}
-                  className="group w-full rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35 sm:w-auto"
-                >
-                  Start free trial
-                  <IconArrowRight
-                    stroke={2.5}
-                    className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                  />
-                </Button>
-              )}
+                    <Button
+                      type="submit"
+                      size="xl"
+                      className="group rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35"
+                    >
+                      Continue
+                      <IconArrowRight
+                        stroke={2.5}
+                        className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Button>
+                  </motion.form>
+                ) : (
+                  <motion.div
+                    key="start"
+                    variants={swapVariants}
+                    initial="hidden"
+                    animate="visible"
+                    exit="leaving"
+                    className="w-full sm:w-auto"
+                  >
+                    <Button
+                      size="xl"
+                      onClick={() => setShowSignup(true)}
+                      className="group w-full rounded-lg border-none bg-primeblue px-6 text-base text-white shadow-lg shadow-blue-500/25 hover:bg-primeblue/80 hover:shadow-blue-500/35 sm:w-auto"
+                    >
+                      Start free trial
+                      <IconArrowRight
+                        stroke={2.5}
+                        className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      />
+                    </Button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Perks */}
-            <ul className="mt-8 flex flex-col items-center justify-center gap-x-6 gap-y-3 sm:flex-row">
+            <motion.ul
+              layout="position"
+              className="mt-8 flex flex-col items-center justify-center gap-x-6 gap-y-3 sm:flex-row"
+            >
               {perks.map((perk) => (
                 <li
                   key={perk}
@@ -210,7 +270,7 @@ export const Cta = () => {
                   {perk}
                 </li>
               ))}
-            </ul>
+            </motion.ul>
           </div>
         </motion.div>
       </Container>
