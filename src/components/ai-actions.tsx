@@ -21,6 +21,7 @@ import { useReducedMotion, motion, type Variants } from "motion/react";
 // import { Sparkle } from "lucide-react";
 import { IconSparkle } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type Suggestion = {
   id: string;
@@ -78,6 +79,8 @@ function Pill({
   active: boolean;
   onSelect: () => void;
 }) {
+  const reduceMotion = usePrefersReducedMotion();
+
   return (
     <motion.button
       type="button"
@@ -96,7 +99,7 @@ function Pill({
           : "border-border bg-card text-foreground/75 hover:text-foreground focus-visible:ring-ring",
       )}
     >
-      {active && (
+      {active && !reduceMotion && (
         <motion.span
           aria-hidden
           className="absolute inset-0 -z-10 rounded-full bg-blue-400/25 blur-md"

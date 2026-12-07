@@ -1,7 +1,14 @@
 "use client";
 
-import { motion } from "motion/react";
-import { ReactNode } from "react";
+import {
+  motion,
+  useAnimationFrame,
+  useInView,
+  useMotionValue,
+  useTransform,
+} from "motion/react";
+import { ReactNode, useRef } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 interface OrbitRingProps {
   /** Radius of this ring's orbit path, in px */
@@ -28,8 +35,25 @@ function OrbitRing({
   count = 3,
   renderDot,
   showGuide = true,
-}: OrbitRingProps) {
+  paused,
+}: OrbitRingProps & {
+  /** Hold the ring still (used while it is off-screen) */
+  paused: boolean;
+}) {
   const angleStep = 360 / count;
+  const reduceMotion = usePrefersReducedMotion();
+
+  // One angle drives both the ring and the counter-rotation of its dots, so
+  // they can never drift apart, and the whole thing can be paused by simply
+  // not advancing it. Under reduced motion it stays at 0 (a static ring).
+  const rotation = useMotionValue(0);
+  const counterRotation = useTransform(rotation, (angle) => -angle);
+
+  useAnimationFrame((_, delta) => {
+    if (paused || reduceMotion) return;
+    const step = (delta / 1000) * (360 / duration);
+    rotation.set((rotation.get() + (reverse ? -step : step)) % 360);
+  });
 
   return (
     <div
@@ -41,11 +65,7 @@ function OrbitRing({
       )}
 
       {/* Rotating group carries all dots on this ring together */}
-      <motion.div
-        className="absolute inset-0"
-        animate={{ rotate: reverse ? -360 : 360 }}
-        transition={{ duration, repeat: Infinity, ease: "linear" }}
-      >
+      <motion.div className="absolute inset-0" style={{ rotate: rotation }}>
         {Array.from({ length: count }).map((_, i) => {
           // -90 so dot 0 starts at the top of the circle (12 o'clock) instead of the right (3 o'clock)
           const angleDeg = angleStep * i - 90;
@@ -69,9 +89,11 @@ function OrbitRing({
                   by its own position angle. */}
               <motion.div
                 className="rounded-full bg-transparent flex items-center justify-center"
-                style={{ width: dotSize, height: dotSize }}
-                animate={{ rotate: reverse ? 360 : -360 }}
-                transition={{ duration, repeat: Infinity, ease: "linear" }}
+                style={{
+                  width: dotSize,
+                  height: dotSize,
+                  rotate: counterRotation,
+                }}
               >
                 {renderDot ? renderDot(i) : null}
               </motion.div>
@@ -125,8 +147,13 @@ export default function OrbitingCircles({
 
   const stageSize = outerProps.radius * 2;
 
+  // Only spin while the orbit is actually on screen.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(rootRef);
+
   return (
     <div
+      ref={rootRef}
       className={`relative w-full flex items-center justify-center overflow-hidden pt-20 ${className}`}
       style={clipHeight ? { height: clipHeight } : undefined}
     >
@@ -140,8 +167,8 @@ export default function OrbitingCircles({
           {centerContent}
         </div>
 
-        <OrbitRing {...innerProps} />
-        <OrbitRing {...outerProps} />
+        <OrbitRing {...innerProps} paused={!inView} />
+        <OrbitRing {...outerProps} paused={!inView} />
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 const LINE =
   "M0,235 C55,230 85,172 150,176 S230,232 290,206 S360,120 420,130 S480,172 520,112 S575,62 600,46";
@@ -23,6 +24,8 @@ const AREA = `${LINE} L600,300 L0,300 Z`;
 const draw = { duration: 2, ease: [0.22, 1, 0.36, 1] as const };
 
 export function BentoGraph({ className = "" }: { className?: string }) {
+  const reduceMotion = usePrefersReducedMotion();
+
   return (
     <div className={className}>
       <svg viewBox="0 0 600 360" className="h-full w-full" aria-hidden>
@@ -130,15 +133,18 @@ export function BentoGraph({ className = "" }: { className?: string }) {
           transition={{ duration: 0.5, delay: 0.9 }}
         >
           <rect x={-1} y={0} width={2} height={94} fill="url(#bg-cross)" />
-          <motion.circle
-            r={8}
-            fill="none"
-            stroke="#60a5fa"
-            strokeWidth={2}
-            initial={{ scale: 1, opacity: 0.7 }}
-            animate={{ scale: [1, 3.25], opacity: [0.7, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
-          />
+          {/* Endless pulse ring: skipped entirely for reduced motion */}
+          {!reduceMotion && (
+            <motion.circle
+              r={8}
+              fill="none"
+              stroke="#60a5fa"
+              strokeWidth={2}
+              initial={{ scale: 1, opacity: 0.7 }}
+              animate={{ scale: [1, 3.25], opacity: [0.7, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+            />
+          )}
           <circle r={14} fill="#3b82f6" fillOpacity={0.22} />
           <circle r={6.5} fill="#2563eb" stroke="#eff6ff" strokeWidth={2.5} />
           <g transform="translate(0,-40)">

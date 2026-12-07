@@ -131,7 +131,7 @@ export const Footer = () => {
           </p>
           <div id="status" className="flex items-center gap-2 scroll-mt-20">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500/60" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full motion-reduce:animate-none bg-emerald-500/60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
             All systems operational

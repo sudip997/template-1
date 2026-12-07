@@ -24,10 +24,11 @@
  */
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 // import { Check, Circle } from "lucide-react";
 import { IconCheck, IconCircle } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 
 type Step = {
   command: string;
@@ -68,17 +69,48 @@ export default function CommandWindow({
   const [history, setHistory] = useState<CommandWindowStep[]>([]);
   const [stepIndex, setStepIndex] = useState(0);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // The demo only runs while it is on screen, and is replaced by a static,
+  // finished transcript when the visitor prefers reduced motion.
+  const inView = useInView(rootRef, { amount: 0.3 });
+  const reduceMotion = usePrefersReducedMotion();
 
   useEffect(() => {
+    // Reduced motion: show every step as already finished. No typing, no loop.
+    // (Inside a timeout for the same reason as appendLine below.)
+    if (reduceMotion) {
+      timeoutRef.current = setTimeout(() => {
+        setHistory(
+          steps.map((s) => ({
+            command: s.command,
+            status: "done" as const,
+            output: s.output,
+            charsShown: s.command.length,
+          })),
+        );
+      }, 0);
+      return () => {
+        if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      };
+    }
+
+    // Off-screen: do nothing. When it scrolls back into view this effect runs
+    // again and the current step starts over (see appendLine).
+    if (!inView) return;
+
     const step = steps[stepIndex];
     let char = 0;
 
     // Push a fresh "typing" line for this step, then start typing it out.
     // This runs inside a timeout (not synchronously in the effect body) so
     // React doesn't flag a same-tick setState-in-effect cascade.
+    // Keeping only the lines before this step makes it safe to run twice for
+    // the same step, which happens when the window is paused mid-line and
+    // resumed.
     const appendLine = () => {
       setHistory((prev) => [
-        ...prev,
+        ...prev.slice(0, stepIndex),
         {
           command: step.command,
           status: "typing",
@@ -142,10 +174,11 @@ export default function CommandWindow({
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stepIndex]);
+  }, [stepIndex, inView, reduceMotion]);
 
   return (
     <div
+      ref={rootRef}
       className={cn(
         "flex h-80 w-full mb-9 mt-3 flex-col overflow-hidden rounded-xl border border-black/10 bg-white shadow-[0_1px_0_rgba(0,0,0,0.04)_inset] dark:border-white/10 dark:bg-[#0b0b0d] dark:shadow-[0_1px_0_rgba(255,255,255,0.06)_inset]",
         className,
@@ -181,7 +214,7 @@ export default function CommandWindow({
                 <span>
                   {line.command.slice(0, line.charsShown)}
                   {line.status === "typing" && (
-                    <span className="ml-px inline-block h-[1.1em] w-[6px] translate-y-[2px] animate-pulse bg-black/50 align-middle dark:bg-white/60" />
+                    <span className="ml-px inline-block h-[1.1em] w-[6px] translate-y-[2px] animate-pulse motion-reduce:animate-none bg-black/50 align-middle dark:bg-white/60" />
                   )}
                 </span>
               </div>
@@ -190,7 +223,7 @@ export default function CommandWindow({
                 <div className="mt-1 flex items-center gap-1.5 pl-4 text-black/45 dark:text-white/45">
                   {line.status === "running" ? (
                     <IconCircle
-                      className="h-3 w-3 shrink-0 animate-spin text-black/30 dark:text-white/30"
+                      className="h-3 w-3 shrink-0 animate-spin motion-reduce:animate-none text-black/30 dark:text-white/30"
                       strokeWidth={3}
                     />
                   ) : (

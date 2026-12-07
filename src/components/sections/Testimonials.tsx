@@ -1,8 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useMotionValue, useAnimationFrame } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useAnimationFrame,
+  useInView,
+} from "motion/react";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { Heading } from "../Heading";
 import { Description } from "../Description";
 
@@ -235,17 +241,26 @@ function MarqueeRow({
   baseSpeed?: number;
   hoverSpeed?: number;
 }) {
+  const rowRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const [hovered, setHovered] = useState(false);
   const currentSpeed = useRef(baseSpeed);
 
+  // Only run the loop while the row is on screen, and not at all when the
+  // visitor prefers reduced motion.
+  const inView = useInView(rowRef);
+  const reduceMotion = usePrefersReducedMotion();
+
   // Two copies of the list back to back; once we've scrolled past the width
   // of one copy, snap back by that same width. Because the two copies are
-  // identical, the snap is invisible.
-  const doubled = [...items, ...items];
+  // identical, the snap is invisible. With reduced motion there is no loop,
+  // so a single copy is enough.
+  const doubled = reduceMotion ? items : [...items, ...items];
 
   useAnimationFrame((_, delta) => {
+    if (!inView || reduceMotion) return;
+
     const track = trackRef.current;
     if (!track) return;
 
@@ -270,7 +285,14 @@ function MarqueeRow({
 
   return (
     <div
-      className="relative mx-0 overflow-hidden sm:mx-8 lg:mx-20"
+      ref={rowRef}
+      // Reduced motion: no auto-scroll, so let the visitor scroll the row
+      // themselves (and reach it with the keyboard).
+      tabIndex={reduceMotion ? 0 : undefined}
+      className={cn(
+        "relative mx-0 sm:mx-8 lg:mx-20",
+        reduceMotion ? "overflow-x-auto" : "overflow-hidden",
+      )}
       style={{
         maskImage:
           "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
@@ -281,7 +303,7 @@ function MarqueeRow({
       <motion.div
         ref={trackRef}
         className="flex w-max gap-5 py-4"
-        style={{ x }}
+        style={{ x: reduceMotion ? 0 : x }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
