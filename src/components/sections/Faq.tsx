@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 // import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Heading } from "../Heading";
 import { Description } from "../Description";
 import { IconPlus } from "@tabler/icons-react";
 
@@ -57,12 +58,7 @@ export function FAQ() {
     >
       {/* Heading */}
       <div className="text-center mb-14">
-        <h3
-          id={`${groupId}-title`}
-          className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl"
-        >
-          Frequently asked questions
-        </h3>
+        <Heading id={`${groupId}-title`}>Frequently asked questions</Heading>
         <Description>
           The questions we hear most from new teams, answered in plain language.
         </Description>
