@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion } from "motion/react";
 // import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Heading } from "../Heading";
 import { Description } from "../Description";
+import { RollingNumber } from "../rolling-number";
 import { IconCheck } from "@tabler/icons-react";
 
 type Cycle = "monthly" | "yearly";
@@ -166,18 +167,10 @@ export default function PricingSection() {
                 <span className="text-lg text-neutral-500 dark:text-neutral-400">
                   $
                 </span>
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
-                    key={cycle}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="text-4xl font-semibold text-neutral-900 dark:text-white tabular-nums"
-                  >
-                    {cycle === "monthly" ? tier.monthly : tier.yearly}
-                  </motion.span>
-                </AnimatePresence>
+                <RollingNumber
+                  value={cycle === "monthly" ? tier.monthly : tier.yearly}
+                  className="text-4xl font-semibold text-neutral-900 dark:text-white"
+                />
                 <span className="text-sm text-neutral-500 dark:text-neutral-400">
                   / month
                 </span>
