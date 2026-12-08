@@ -144,10 +144,13 @@ export default function PricingSection() {
               className={cn(
                 "group h-full flex flex-col rounded-2xl border p-8 transition-all duration-300 ease-out",
                 tier.highlighted
-                  ? "border-transparent shadow-[0_0_0_1.5px_var(--primeblue)]/50 md:-translate-y-3 bg-white dark:bg-neutral-900 pt-11"
+                  ? "relative border-transparent shadow-[0_0_0_1.5px_var(--primeblue)]/50 md:-translate-y-3 bg-white dark:bg-neutral-900 pt-11"
                   : "border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700",
               )}
             >
+              {tier.highlighted && (
+                <span aria-hidden className="pricing-beam" />
+              )}
               <div className="flex items-center gap-3">
                 <h3 className="text-lg font-semibold text-neutral-900 dark:text-white">
                   {tier.name}
