@@ -47,22 +47,31 @@ function Digit({ digit, delay }: { digit: number; delay: number }) {
  *
  * - Pass the text styles (size, weight, colour) through `className`.
  * - Screen readers get the plain number; the rolling digits are decorative.
+ * - `srValue` is what screen readers hear when it should differ from `value`
+ *   (e.g. a count-up that starts at 0 but should always announce the target).
+ * - `minDigits` pads with leading zeros so a count-up from 0 rolls every
+ *   column instead of new columns popping in.
  * - With "reduce motion" on, MotionConfig makes the digits switch instantly.
  */
 export function RollingNumber({
   value,
   className,
+  srValue,
+  minDigits = 1,
 }: {
   value: number;
   className?: string;
+  srValue?: number;
+  minDigits?: number;
 }) {
   const digits = String(Math.abs(Math.trunc(value)))
+    .padStart(minDigits, "0")
     .split("")
     .map(Number);
 
   return (
     <span className={cn("inline-block tabular-nums", className)}>
-      <span className="sr-only">{value}</span>
+      <span className="sr-only">{srValue ?? value}</span>
       {digits.map((digit, i) => {
         const fromRight = digits.length - 1 - i;
         return (
