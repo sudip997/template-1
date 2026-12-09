@@ -74,7 +74,7 @@ const footerItemVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 1, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -182,7 +182,7 @@ export const Footer = () => {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.05, ease: "easeOut" }}
+              transition={{ duration: 1, delay: i * 0.1, ease: "easeOut" }}
               whileHover={{ y: -16, scale: 1.05 }}
               className="inline-block bg-linear-to-b from-foreground/25 to-foreground/0 bg-clip-text text-transparent transition-[background-image] hover:from-primeblue hover:to-primeblue/10"
             >
