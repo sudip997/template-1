@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "motion/react"; // use "framer-motion" if that's what you have installed
+import { motion, type Variants } from "motion/react"; // use "framer-motion" if that's what you have installed
 import {
   IconBrandGithub,
   IconBrandLinkedin,
@@ -56,6 +56,28 @@ const socials = [
   { label: "LinkedIn", href: "https://linkedin.com", icon: IconBrandLinkedin },
 ];
 
+// Footer entrance: the brand block comes in first, then the four link columns
+// follow one after another. Each piece fades up a little. (Reduced motion is
+// handled globally by MotionProvider: the lift is skipped, the fade stays.)
+const footerGridVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
+const footerColumnsVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1 } },
+};
+
+const footerItemVariants: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export const Footer = () => {
   return (
     <footer className="relative overflow-hidden border-t border-gray-200/60 bg-background dark:border-gray-800/60">
@@ -67,9 +89,15 @@ export const Footer = () => {
 
       <Container>
         {/* Top: brand + links */}
-        <div className="relative grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr]">
+        <motion.div
+          variants={footerGridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
+          className="relative grid gap-12 py-16 lg:grid-cols-[1.4fr_2fr]"
+        >
           {/* Brand */}
-          <div className="max-w-sm">
+          <motion.div variants={footerItemVariants} className="max-w-sm">
             <Link
               href="/"
               className="flex items-center gap-2 text-lg font-semibold tracking-tight"
@@ -96,12 +124,15 @@ export const Footer = () => {
                 </a>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Link columns */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <motion.div
+            variants={footerColumnsVariants}
+            className="grid grid-cols-2 gap-8 sm:grid-cols-4"
+          >
             {linkGroups.map((group) => (
-              <div key={group.title}>
+              <motion.div key={group.title} variants={footerItemVariants}>
                 <h3 className="text-sm font-semibold">{group.title}</h3>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((link) => (
@@ -119,10 +150,10 @@ export const Footer = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Bottom bar */}
         <div className="relative flex flex-col items-center justify-between gap-3 border-t border-border/50 py-6 text-sm text-foreground/50 sm:flex-row">
