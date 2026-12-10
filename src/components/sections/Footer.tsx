@@ -84,7 +84,7 @@ export const Footer = () => {
       {/* Soft blue glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primeblue/10 blur-3xl dark:bg-primeblue/20"
+        className="pointer-events-none absolute left-1/2 top-0 h-72 w-160 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primeblue/10 blur-3xl dark:bg-primeblue/20"
       />
 
       <Container>
@@ -173,7 +173,7 @@ export const Footer = () => {
       {/* Giant interactive wordmark */}
       <div
         aria-hidden
-        className="relative -mb-[2.5vw] flex select-none justify-center overflow-hidden"
+        className="relative mb-[-2.5vw] flex select-none justify-center overflow-hidden"
       >
         <div className="flex cursor-default text-[22vw] font-bold leading-[0.85] tracking-tighter sm:text-[19vw]">
           {BRAND.split("").map((char, i) => (
