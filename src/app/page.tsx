@@ -3,6 +3,7 @@ import { Comparison } from "@/components/sections/Comparison";
 import { Cta } from "@/components/sections/Cta";
 import { FAQ } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
+import { Numbers } from "@/components/sections/Numbers";
 import Pricing from "@/components/sections/Pricing";
 import Testimonials from "@/components/sections/Testimonials";
 import { BrandLogos } from "@/components/sections/brand-logos";
@@ -13,7 +14,10 @@ export default function Home() {
       <Hero />
       <BrandLogos />
       <Bento />
-      <Comparison />
+
+      
+=======
+      <Numbers />
       <Testimonials />
       <Pricing />
       <FAQ />
