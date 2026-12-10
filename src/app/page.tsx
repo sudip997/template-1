@@ -1,4 +1,5 @@
 import { Bento } from "@/components/sections/Bento";
+import { Comparison } from "@/components/sections/Comparison";
 import { Cta } from "@/components/sections/Cta";
 import { FAQ } from "@/components/sections/Faq";
 import { Hero } from "@/components/sections/Hero";
@@ -13,6 +14,9 @@ export default function Home() {
       <Hero />
       <BrandLogos />
       <Bento />
+
+      
+=======
       <Numbers />
       <Testimonials />
       <Pricing />
